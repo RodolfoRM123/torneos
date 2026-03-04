@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import CountUp from "react-countup";
 
 
-const socket = io("wss://torneos.tjflagapp.com", {
+const socket = io(process.env.REACT_APP_SOCKET_URL, {
   transports: ["websocket"],
   withCredentials: true,
 });
