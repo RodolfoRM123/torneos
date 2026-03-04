@@ -7,7 +7,7 @@ import { io } from "socket.io-client";
 const BASE_URL = process.env.REACT_APP_PLAYMAKERS_URL;
 const IMG_BASE_URL = process.env.REACT_APP_PLAYMAKERS_URL_IMG;
 
-const socket = io(BASE_URL.replace("http", "ws"), {
+const socket = io(process.env.REACT_APP_SOCKET_URL, {
   transports: ["websocket"],
   withCredentials: true,
 });

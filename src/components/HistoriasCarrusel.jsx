@@ -7,7 +7,7 @@ import { io } from "socket.io-client";
 import { FaFilter, FaRedo, FaCheckCircle, FaClock } from "react-icons/fa";
 import FancyButton from "./FancyButton";
 
-const socket = io("wss://torneos.tjflagapp.com", {
+const socket = io(process.env.REACT_APP_SOCKET_URL, {
   transports: ["websocket"],
   withCredentials: true,
 });
