@@ -310,9 +310,9 @@ export default function BookmarkTableGen({
                     { key: "juegos_jugados", label: "JJ" },
                     { key: "juegos_ganados", label: "JG" },
                     { key: "juegos_perdidos", label: "JP" },
-                    { key: "puntos_recibidos", label: "PC" },
-                    { key: "puntos_diferencia", label: "DIFF" },
-                    { key: "puntos", label: "PTS" }
+                    { key: "puntos_anotados", label: "PA" },
+                    { key: "puntos_recibidos", label: "PR" },
+                    { key: "puntos_diferencia", label: "AVG" }
                   ].map(col => (
                     <th key={col.key} onClick={() => handleSort(col.key)} className="px-3 py-4 text-left text-[10px] font-black text-gray-400 uppercase tracking-widest cursor-pointer hover:text-indigo-600 transition-colors border-b border-gray-100">
                       <div className="flex items-center gap-1">{col.label}{sortField === col.key && (sortOrder === "asc" ? "▲" : "▼")}</div>
@@ -355,9 +355,9 @@ export default function BookmarkTableGen({
                         <td className="px-3 py-4 text-xs font-bold text-gray-400 tabular-nums">{row.juegos_jugados}</td>
                         <td className="px-3 py-4 text-xs font-bold text-emerald-600 tabular-nums">{row.juegos_ganados}</td>
                         <td className="px-3 py-4 text-xs font-bold text-rose-500 tabular-nums">{row.juegos_perdidos}</td>
-                        <td className="px-3 py-4 text-xs font-bold text-gray-300 tabular-nums">{row.puntos_recibidos}</td>
+                        <td className="px-3 py-4 text-xs font-bold text-gray-300 tabular-nums">{row.puntos_anotados}</td>
+                        <td className="px-3 py-4 text-xs font-bold text-indigo-600 tabular-nums">{row.puntos_recibidos} </td>
                         <td className="px-3 py-4"><span className={`px-2.5 py-1 rounded-lg text-[10px] font-black ${Number(row.puntos_diferencia) >= 0 ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-100' : 'bg-rose-500 text-white shadow-sm shadow-rose-100'}`}>{row.puntos_diferencia > 0 ? `+${row.puntos_diferencia}` : row.puntos_diferencia}</span></td>
-                        <td className="px-3 py-4 text-xs font-bold text-indigo-600 tabular-nums">{row.puntos} </td>
                       </>
                     ) : (
                       <>

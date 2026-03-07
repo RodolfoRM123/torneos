@@ -41,12 +41,12 @@ const MatchCard = React.memo(({ p, onClick, isFirst, isLast }) => {
       whileTap={{ scale: 0.99 }}
       onClick={() => onClick(p)}
       className={`
-        relative flex-shrink-0 w-[220px] sm:w-[260px] 
+        relative flex-shrink-0 w-[260px] sm:w-[260px] 
         snap-start cursor-pointer 
         bg-white border-y border-r border-gray-100
         ${isFirst ? "border-l rounded-l-xl" : ""}
         ${isLast ? "rounded-r-xl" : ""}
-        p-3 transition-colors overflow-hidden
+        p-3 transition-colors overflow-hidden 
       `}
     >
       {/* Status Badge */}
@@ -72,7 +72,7 @@ const MatchCard = React.memo(({ p, onClick, isFirst, isLast }) => {
       </div>
 
       {/* Category & Date */}
-      <div className="mb-2">
+      <div className="mb-2 ">
         <p className="text-[13px] font-bold text-blue-800 uppercase tracking-tight opacity-90">
           <span className="text-black">Cat</span> {p.categoria_nombre}
         </p>
